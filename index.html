@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. M. Karthik — Analytical & Material Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--ink:#1a2744;--sky:#2563EB;--ice:#60A5FA;
+  --indigo:#4F46E5;--mint:#10B981;--slate:#64748B;--fog:#F1F5F9;
+  --white:#FFFFFF;--glow:rgba(96,165,250,0.15);
+  --ff-head:'DM Serif Display',serif;--ff-body:'Outfit',sans-serif;--ff-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--white);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(37,99,235,0.1)}
+.logo{font-family:var(--ff-mono);font-size:13px;font-weight:500;color:var(--sky);letter-spacing:.06em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:12px;font-weight:500;color:var(--slate);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--sky)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;padding:5rem 3rem 3rem;max-width:780px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(96,165,250,0.15);border:1px solid rgba(96,165,250,0.3);border-radius:40px;font-family:var(--ff-mono);font-size:11px;color:var(--ice);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+h1.hero-name{font-family:var(--ff-head);font-size:clamp(2.4rem,5vw,4rem);color:var(--white);line-height:1.1;margin-bottom:.5rem}
+h1.hero-name span{color:var(--ice)}
+.hero-title{font-size:1rem;color:rgba(255,255,255,.55);font-weight:300;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-bio{font-size:.95rem;color:rgba(255,255,255,.7);max-width:520px;line-height:1.8;margin-bottom:2rem}
+.hero-stats{display:flex;gap:2rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.stat{text-align:left}
+.stat-num{font-family:var(--ff-mono);font-size:1.6rem;font-weight:500;color:var(--ice)}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:11px 24px;background:var(--sky);color:var(--white);border:none;border-radius:8px;font-family:var(--ff-body);font-size:.85rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-outline{padding:11px 24px;background:transparent;color:var(--ice);border:1px solid rgba(96,165,250,.4);border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-outline:hover{background:rgba(96,165,250,.1);border-color:var(--ice)}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.container{max-width:1000px;margin:0 auto}
+.section-label{font-family:var(--ff-mono);font-size:11px;color:var(--sky);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.section-title{font-family:var(--ff-head);font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--ink);line-height:1.2;margin-bottom:1rem}
+.section-sub{color:var(--slate);font-size:.9rem;max-width:540px;line-height:1.7;margin-bottom:2.5rem}
+.divider{width:40px;height:2px;background:linear-gradient(90deg,var(--sky),var(--indigo));margin-bottom:2rem}
+
+/* ABOUT */
+#about{background:var(--fog)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:680px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--white);border-radius:16px;padding:1.5rem;border:1px solid rgba(37,99,235,.08);box-shadow:0 2px 16px rgba(37,99,235,.04)}
+.about-card h3{font-family:var(--ff-mono);font-size:11px;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--fog);font-size:.85rem}
+.info-row:last-child{border-bottom:none}
+.info-key{color:var(--slate);font-weight:400}
+.info-val{color:var(--ink);font-weight:500;text-align:right;font-size:.82rem}
+.orcid-link{color:var(--sky);text-decoration:none;font-family:var(--ff-mono);font-size:.78rem}
+
+/* SKILLS */
+#skills{background:var(--white)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.skill-card{background:var(--fog);border-radius:12px;padding:1.25rem;border:1px solid transparent;transition:all .25s;cursor:default}
+.skill-card:hover{border-color:rgba(37,99,235,.2);background:var(--white);box-shadow:0 4px 20px rgba(37,99,235,.06)}
+.skill-card h3{font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.06em}
+.skill-bar-wrap{margin-bottom:.65rem}
+.skill-name{display:flex;justify-content:space-between;font-size:.78rem;color:var(--slate);margin-bottom:.3rem}
+.skill-pct{color:var(--sky);font-family:var(--ff-mono);font-size:.72rem}
+.skill-bar{height:4px;background:rgba(37,99,235,.1);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--indigo));border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:500;background:rgba(37,99,235,.08);color:var(--sky);border:1px solid rgba(37,99,235,.15)}
+
+/* EXPERIENCE TIMELINE */
+#experience{background:var(--fog)}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--sky),var(--indigo))}
+.tl-item{position:relative;margin-bottom:2.5rem}
+.tl-dot{position:absolute;left:-2rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--sky);border:2px solid var(--white);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.tl-card{background:var(--white);border-radius:12px;padding:1.5rem;border:1px solid rgba(37,99,235,.08);box-shadow:0 2px 8px rgba(37,99,235,.04);transition:box-shadow .2s}
+.tl-card:hover{box-shadow:0 6px 24px rgba(37,99,235,.1)}
+.tl-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.tl-role{font-weight:600;color:var(--ink);font-size:.95rem}
+.tl-period{font-family:var(--ff-mono);font-size:.72rem;color:var(--slate);padding:2px 10px;background:rgba(37,99,235,.08);border-radius:20px}
+.tl-org{font-size:.82rem;color:var(--sky);margin-bottom:.75rem;font-weight:500}
+.tl-loc{font-size:.75rem;color:var(--slate)}
+.tl-desc{font-size:.82rem;color:var(--slate);line-height:1.7;margin-bottom:.75rem}
+.tl-bullets{list-style:none;margin-top:.5rem}
+.tl-bullets li{font-size:.8rem;color:var(--slate);padding:.25rem 0 .25rem 1.2rem;position:relative;line-height:1.6}
+.tl-bullets li::before{content:'▹';position:absolute;left:0;color:var(--sky)}
+
+/* PUBLICATIONS */
+#publications{background:var(--white)}
+.pub-list{display:flex;flex-direction:column;gap:1rem}
+.pub-card{border-left:3px solid var(--sky);padding:1rem 1.25rem;background:var(--fog);border-radius:0 10px 10px 0;transition:all .2s}
+.pub-card:hover{background:var(--white);box-shadow:0 4px 16px rgba(37,99,235,.08)}
+.pub-num{font-family:var(--ff-mono);font-size:.72rem;color:var(--ice);margin-bottom:.3rem}
+.pub-title{font-size:.85rem;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:.4rem}
+.pub-meta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.pub-journal{font-size:.75rem;color:var(--slate);font-style:italic}
+.pub-if{padding:1px 8px;background:rgba(16,185,129,.1);color:#059669;border-radius:12px;font-size:.7rem;font-family:var(--ff-mono)}
+
+/* INSTRUMENTS */
+.instruments-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+.inst-card{background:var(--navy);border-radius:10px;padding:1rem;color:var(--white)}
+.inst-icon{font-family:var(--ff-mono);font-size:.65rem;color:var(--ice);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.08em}
+.inst-name{font-size:.8rem;font-weight:500;color:var(--white);line-height:1.4}
+.inst-sw{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:.2rem}
+
+/* GALLERY */
+#gallery{background:var(--fog)}
+.gallery-wrap{position:relative;overflow:hidden;border-radius:16px;background:var(--white);border:1px solid rgba(37,99,235,.1)}
+.gallery-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.gallery-slide{min-width:100%;padding:3rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;min-height:280px}
+.conf-card{background:linear-gradient(135deg,var(--navy),var(--ink));border-radius:12px;padding:2rem;width:100%;max-width:600px;color:var(--white);position:relative;overflow:hidden}
+.conf-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(96,165,250,.1);border-radius:50%}
+.conf-type{font-family:var(--ff-mono);font-size:.7rem;color:var(--ice);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.conf-title{font-size:.9rem;font-weight:500;color:var(--white);line-height:1.6;margin-bottom:.75rem}
+.conf-venue{font-size:.78rem;color:rgba(255,255,255,.5)}
+.gallery-btn{position:absolute;top:50%;transform:translateY(-50%);background:var(--white);border:1px solid rgba(37,99,235,.2);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.gallery-btn:hover{background:var(--sky);border-color:var(--sky);color:var(--white)}
+.gallery-btn.prev{left:12px}
+.gallery-btn.next{right:12px}
+.gallery-dots{display:flex;justify-content:center;gap:6px;padding:1rem}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(37,99,235,.2);cursor:pointer;transition:all .2s}
+.dot.active{width:18px;border-radius:3px;background:var(--sky)}
+
+/* CONTACT */
+#contact{background:var(--navy)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+.contact-info h2{font-family:var(--ff-head);font-size:2rem;color:var(--white);margin-bottom:.75rem}
+.contact-info p{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.8;margin-bottom:1.5rem}
+.contact-detail{display:flex;align-items:center;gap:.75rem;margin-bottom.75rem;font-size:.85rem;color:rgba(255,255,255,.7)}
+.contact-icon{width:32px;height:32px;background:rgba(96,165,250,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--ice);flex-shrink:0}
+.form-group{margin-bottom:1.25rem}
+label{display:block;font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+input,textarea{width:100%;padding:.75rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--white);font-family:var(--ff-body);font-size:.9rem;transition:border-color .2s;outline:none}
+input:focus,textarea:focus{border-color:rgba(96,165,250,.5)}
+textarea{resize:vertical;min-height:100px}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.25)}
+.submit-btn{width:100%;padding:.85rem;background:var(--sky);color:var(--white);border:none;border-radius:8px;font-family:var(--ff-body);font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s}
+.submit-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+.form-msg{display:none;padding:.75rem 1rem;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:8px;color:#10B981;font-size:.82rem;margin-top:.75rem;text-align:center}
+
+/* FOOTER */
+footer{background:#05101f;padding:2rem;text-align:center;font-size:.75rem;color:rgba(255,255,255,.3);font-family:var(--ff-mono)}
+footer span{color:var(--ice)}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+
+/* MASS SPECTRUM CANVAS */
+#spectrum-canvas{position:absolute;bottom:0;left:0;right:0;height:160px;pointer-events:none;z-index:1}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .hero-content{padding:5rem 1.5rem 2rem}
+  .hero-stats{gap:1.5rem}
+  section{padding:3.5rem 1.25rem}
+  .timeline{padding-left:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Dr. M. KARTHIK / LC-MS</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Research</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <canvas id="spectrum-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Analytical &amp; Material Scientist</div>
+    <h1 class="hero-name">Dr. M. <span>Karthik</span></h1>
+    <div class="hero-title">Mass Spectrometry · Chromatography · Nanomaterials</div>
+    <p class="hero-bio">Dedicated analytical chemist with over 15 years of extensive experience in LC-MS/MS, HPLC, GC, structural elucidation and method development across pharmaceutical and research environments.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Publications</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Intl. Conferences</div></div>
+      <div class="stat"><div class="stat-num">PhD</div><div class="stat-lbl">Chemistry, MKU</div></div>
+    </div>
+    <div class="cta-row">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#publications" class="btn-outline">View Research</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="section-label">About</div>
+  <div class="section-title">Profile Overview</div>
+  <div class="divider"></div>
+  <div class="about-grid reveal">
+    <div>
+      <p style="font-size:.92rem;line-height:1.9;color:var(--slate);margin-bottom:1.5rem">I am a dedicated analytical chemist with over 15 years of extensive experience in Mass Spectrometry and Chromatography. My background encompasses method development, structural elucidation, and mechanistic investigations using various analytical techniques. I have a proven track record in promoting technical excellence, teamwork, and effective communication within multidisciplinary settings.</p>
+      <p style="font-size:.92rem;line-height:1.9;color:var(--slate)">Currently serving as Manager – Analytical at PADM Laboratories Pvt Ltd, Bangalore, I lead HPLC, GC & LC-MS analysis, method validation, unknown impurity profiling, and structural elucidation of small molecules by LC-MS/MS & NMR.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="about-card">
+        <h3>Personal Details</h3>
+        <div class="info-row"><span class="info-key">Date of Birth</span><span class="info-val">3 March 1988</span></div>
+        <div class="info-row"><span class="info-key">Nationality</span><span class="info-val">Indian</span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Bangalore, Karnataka</span></div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val">+91 9944672121</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val" style="font-size:.75rem">karthikchemist04@gmail.com</span></div>
+        <div class="info-row"><span class="info-key">ORCID</span><span class="info-val"><a class="orcid-link" href="https://orcid.org/0000-0002-3332-4285" target="_blank">0000-0002-3332-4285</a></span></div>
+      </div>
+      <div class="about-card">
+        <h3>Education</h3>
+        <div class="info-row"><span class="info-key">PhD Chemistry</span><span class="info-val">MKU, 2015–2019</span></div>
+        <div class="info-row"><span class="info-key">M.Sc. Chemistry</span><span class="info-val">Madura College, 2008–2010</span></div>
+        <div class="info-row"><span class="info-key">B.Sc. Chemistry</span><span class="info-val">Madura College, 2005–2008</span></div>
+        <div class="info-row"><span class="info-key">Post-Doc Fellow</span><span class="info-val">NIT Trichy, 2019–2022</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <h3>Chromatography & MS</h3>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>LC-MS / LC-MSMS</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>HPLC Method Development</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>GC / GC-HS</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>Preparative HPLC</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <h3>Structural Elucidation</h3>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>NMR Spectroscopy</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>Impurity Profiling</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>Method Validation</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>IR Spectroscopy</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <h3>Material Characterisation</h3>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>SEM / TEM / EDS</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>PXRD</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>UV-Vis Spectroscopy</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-name"><span>Nanocomposite Synthesis</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+    </div>
+  </div>
+  <div style="margin-top:2rem">
+    <div class="section-label" style="margin-bottom:1rem">Instruments & Software</div>
+    <div class="instruments-grid">
+      <div class="inst-card"><div class="inst-icon">LC-MS</div><div class="inst-name">Agilent Single Quad</div><div class="inst-sw">ChemStation</div></div>
+      <div class="inst-card"><div class="inst-icon">LC-MSMS</div><div class="inst-name">Thermo LCQ Fleet</div><div class="inst-sw">Xcalibur</div></div>
+      <div class="inst-card"><div class="inst-icon">LC-MSMS</div><div class="inst-name">AB Sciex API 3000</div><div class="inst-sw">Analyst</div></div>
+      <div class="inst-card"><div class="inst-icon">LC-MSMS</div><div class="inst-name">Waters Quattro Micro API</div><div class="inst-sw">MassLynx</div></div>
+      <div class="inst-card"><div class="inst-icon">HPLC</div><div class="inst-name">Agilent / Waters / Shimadzu</div><div class="inst-sw">Empower 3 · ChemStation</div></div>
+      <div class="inst-card"><div class="inst-icon">Prep-HPLC</div><div class="inst-name">Agilent Prep HPLC</div><div class="inst-sw">ChemStation</div></div>
+      <div class="inst-card"><div class="inst-icon">GC-HS</div><div class="inst-name">Agilent GC-HS</div><div class="inst-sw">ChemStation</div></div>
+      <div class="inst-card"><div class="inst-icon">FT-IR</div><div class="inst-name">FT-IR Spectrometer</div><div class="inst-sw">OMNIC</div></div>
+    </div>
+    <div class="tag-cloud" style="margin-top:1.5rem">
+      <span class="tag">Chiral Separation</span>
+      <span class="tag">Dose Formulation</span>
+      <span class="tag">GLP Compliance</span>
+      <span class="tag">SOP Development</span>
+      <span class="tag">NCE Validation</span>
+      <span class="tag">Graphene Oxide</span>
+      <span class="tag">MOF Catalysis</span>
+      <span class="tag">Coupling Reactions</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="container">
+  <div class="section-label">Career</div>
+  <div class="section-title">Experience Timeline</div>
+  <div class="divider"></div>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Manager – Analytical</div>
+            <div class="tl-org">PADM Laboratories Pvt Ltd · Bangalore, Karnataka</div>
+          </div>
+          <div class="tl-period">08/2022 – Present</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Planning and execution of HPLC, GC & LC-MS analysis for R&D and all in-ward samples — API, finished products, stability samples</li>
+          <li>Method development & unknown impurity profiling by LC-MS</li>
+          <li>Structural elucidation of small molecules by LC-MS, LC-MSMS & NMR</li>
+          <li>Isolation and purification of unknown impurities by Preparative-HPLC</li>
+          <li>Method development and validation in GC-HS</li>
+          <li>Review of method validation protocols, SOPs, certificate of analysis and calibration reports</li>
+          <li>Responsible for SOP training and implementation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Post-Doctoral Fellow</div>
+            <div class="tl-org">National Institute of Technology · Tiruchirappalli, Tamil Nadu</div>
+          </div>
+          <div class="tl-period">11/2019 – 05/2022</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Research at a premier engineering institution in India</li>
+          <li>Teaching M.Sc. students: Catalysis, Analytical Chemistry</li>
+          <li>Teaching B.Tech students: Engineering Chemistry & Catalysis Science</li>
+          <li>Co-guided M.Phil. and M.Sc. students for their research projects</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Project Fellow</div>
+            <div class="tl-org">Madurai Kamaraj University · Madurai, Tamil Nadu</div>
+          </div>
+          <div class="tl-period">08/2013 – 03/2016</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Research project work leading to PhD in Analytical & Materials Chemistry</li>
+          <li>Synthesis and characterisation of graphene oxide-based nanomaterials</li>
+          <li>Published multiple peer-reviewed papers in high-impact journals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Research Executive</div>
+            <div class="tl-org">Orchid Chemicals & Pharmaceuticals Pvt Ltd · Chennai, India</div>
+          </div>
+          <div class="tl-period">06/2010 – 08/2013</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Routine LC-MS support for medicinal chemistry and process development units</li>
+          <li>Method development and validation for NCEs by HPLC</li>
+          <li>Separation of chiral molecules by normal phase HPLC</li>
+          <li>Toxicological dose formulation studies by HPLC under GLP compliance</li>
+          <li>Recording and interpretation of IR spectra; calibration of LC-MS, HPLC & FT-IR</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Project Trainee</div>
+            <div class="tl-org">Piramal Healthcare Pvt Ltd · Chennai, India</div>
+          </div>
+          <div class="tl-period">06/2009 – 07/2009</div>
+        </div>
+        <p class="tl-desc">Industry training at a healthcare company focused on pharmaceutical development.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+<div class="container">
+  <div class="section-label">Research</div>
+  <div class="section-title">Publications</div>
+  <div class="divider"></div>
+  <div class="pub-list">
+    <div class="pub-card reveal">
+      <div class="pub-num">01 · Appl Organomet Chem. 2020, 34, 5778</div>
+      <div class="pub-title">Green-Synthesized Nickel Nanoparticles on Reduced Graphene Oxide as an Active and Selective Catalyst for Suzuki and Glaser-Hay Coupling Reactions</div>
+      <div class="pub-meta"><span class="pub-journal">Murugan Karthik, Nainamalai Devarajan, et al.</span><span class="pub-if">IF: 4.105</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">02 · ACS Sustainable Chem. Eng. 2019, 7, 9028</div>
+      <div class="pub-title">Graphene oxide as a carbocatalyst for sustainable ipso-hydroxylation of arylboronic acids: A simple and straightforward strategy to access phenols</div>
+      <div class="pub-meta"><span class="pub-journal">Murugan Karthik &amp; Palaniswamy Suresh</span><span class="pub-if">IF: 9.224</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">03 · New J. Chem. 2018, 42, 17931</div>
+      <div class="pub-title">Brønsted acidic reduced graphene oxide as a sustainable carbocatalyst: a selective method for the synthesis of C-2-substituted benzimidazole</div>
+      <div class="pub-meta"><span class="pub-journal">Murugan Karthik &amp; Palaniswamy Suresh</span><span class="pub-if">IF: 3.925</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">04 · Chemistry Select 2017, 2, 6916</div>
+      <div class="pub-title">Greener synthesis of reduced graphene oxide-nickel nanocomposite: Rapid and sustainable catalyst for the reduction of nitroaromatics</div>
+      <div class="pub-meta"><span class="pub-journal">Murugan Karthik &amp; Palaniswamy Suresh</span><span class="pub-if">IF: 2.109</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">05 · Org. Biomol. Chem. 2017, 15, 9191</div>
+      <div class="pub-title">Copper catalyzed oxidative homocoupling of terminal alkynes to 1,3-diynes: A Cu₃(BTC)₂ MOF as an efficient and ligand free catalyst for Glaser–Hay coupling</div>
+      <div class="pub-meta"><span class="pub-journal">Nainamalai Devarajan, Murugan Karthik, et al.</span><span class="pub-if">IF: 3.890</span><span class="pub-if" style="background:rgba(79,70,229,.1);color:#4F46E5">Synfacts 2018</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">06 · Catal. Commun. 2020, 136, 105911</div>
+      <div class="pub-title">Nickel catalyzed oxidative hydroxylation of arylboronic acid: Ni(HBTC)BPY MOF as an efficient and ligand-free catalyst to access phenolic motifs</div>
+      <div class="pub-meta"><span class="pub-journal">Ganesapandian Latha, Nainamalai Devarajan, Murugan Karthik, et al.</span><span class="pub-if">IF: 3.626</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">07 · Mater. Adv. 2021, 2, 3107</div>
+      <div class="pub-title">Graphene Oxide Derived Carbonaceous Sensor: Turn-off Fluorescence Sensor for Nanomolar Detection of Ruthenium ion in Aqueous Medium</div>
+      <div class="pub-meta"><span class="pub-journal">Jeyaraj Belinda Asha, Murugan Karthik &amp; Palaniswamy Suresh</span><span class="pub-if">IF: 5.2</span></div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-num">08 · Green Chem. 2022</div>
+      <div class="pub-title">Green synthesis of a redox-active riboflavin-integrated Ni-MOF and its versatile electrocatalytic applications towards oxygen evolution and reduction and HMF oxidation reactions</div>
+      <div class="pub-meta"><span class="pub-journal">Pandiaraj S, Punitharaj V, Karthik Murugan, et al.</span><span class="pub-if">IF: 11.034</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- GALLERY (Carousel of Conferences) -->
+<section id="gallery">
+<div class="container">
+  <div class="section-label">Conferences & Workshops</div>
+  <div class="section-title">Academic Presentations</div>
+  <div class="divider"></div>
+  <div class="gallery-wrap">
+    <button class="gallery-btn prev" onclick="slide(-1)">&#8592;</button>
+    <div class="gallery-track" id="gallery-track">
+      <div class="gallery-slide">
+        <div class="conf-card">
+          <div class="conf-type">🏆 Best Oral Presentation · National Conference</div>
+          <div class="conf-title">"Nickel nanoparticles on reduced graphite oxide as an active and selective catalyst for the C-C coupling reaction"</div>
+          <div class="conf-venue">Bannari Amman Institute of Technology, Sathyamangalam · March 2018</div>
+        </div>
+      </div>
+      <div class="gallery-slide">
+        <div class="conf-card">
+          <div class="conf-type">🌐 International Conference</div>
+          <div class="conf-title">"Development of simple methodology for ipso-hydroxylation of arylboronic acids to phenols using graphene oxide as green carbocatalyst"</div>
+          <div class="conf-venue">Alagappa University, Karikudi · July 2017</div>
+        </div>
+      </div>
+      <div class="gallery-slide">
+        <div class="conf-card">
+          <div class="conf-type">🌐 International Conference</div>
+          <div class="conf-title">"Acid-base functionalized graphene oxide: A bifunctional heterogeneous co-operative catalyst for biofuel production"</div>
+          <div class="conf-venue">Sastra University, Thanjavur · February 2017</div>
+        </div>
+      </div>
+      <div class="gallery-slide">
+        <div class="conf-card">
+          <div class="conf-type">🌐 13th Eurasia Conference on Chemical Sciences</div>
+          <div class="conf-title">"Functionalized graphene oxide as green and sustainable carbocatalyst for synthesis of benzimidazoles"</div>
+          <div class="conf-venue">Indian Institute of Science, Bangalore · December 2014</div>
+        </div>
+      </div>
+      <div class="gallery-slide">
+        <div class="conf-card">
+          <div class="conf-type">🏆 Best Poster Award · ICAN 2014</div>
+          <div class="conf-title">"A facile and greener method to synthesis graphene-nickel nanocomposite: A sustainable hydrogenation catalyst for nitroaromatics"</div>
+          <div class="conf-venue">University of Madras, Chennai · June 2014</div>
+        </div>
+      </div>
+    </div>
+    <button class="gallery-btn next" onclick="slide(1)">&#8594;</button>
+  </div>
+  <div class="gallery-dots" id="gallery-dots"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div style="font-family:var(--ff-mono);font-size:11px;color:var(--ice);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem">Contact</div>
+      <h2>Let's Connect</h2>
+      <p>Open to collaborations, research consultations, and analytical chemistry projects. Feel free to reach out.</p>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div class="contact-detail"><div class="contact-icon">📞</div><span>+91 9944672121</span></div>
+        <div class="contact-detail"><div class="contact-icon">✉</div><span>karthikchemist04@gmail.com</span></div>
+        <div class="contact-detail"><div class="contact-icon">📍</div><span>Bangalore, Karnataka, India</span></div>
+        <div class="contact-detail"><div class="contact-icon">🔬</div><span>PADM Laboratories Pvt Ltd</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="form-group"><label>Name</label><input type="text" id="f-name" placeholder="Your full name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="f-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Subject</label><input type="text" id="f-subject" placeholder="Collaboration / Inquiry"></div>
+      <div class="form-group"><label>Message</label><textarea id="f-msg" placeholder="Your message..."></textarea></div>
+      <button class="submit-btn" onclick="handleSubmit()">Send Message</button>
+      <div class="form-msg" id="form-msg">✓ Message received! Dr. Karthik will get back to you soon.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Dr. M. Karthik</span> · Analytical & Material Scientist · Bangalore, India</p>
+  <p style="margin-top:.5rem">ORCID: <span>0000-0002-3332-4285</span></p>
+</footer>
+
+<script>
+// ===================== HERO 3D CANVAS (Molecules + Particles) =====================
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles=[], bonds=[];
+const COLORS=['#60A5FA','#818CF8','#34D399','#93C5FD','#6366F1'];
+
+function resize(){
+  W=canvas.width=canvas.offsetWidth;
+  H=canvas.height=canvas.offsetHeight;
+  initParticles();
+}
+
+function initParticles(){
+  particles=[];bonds=[];
+  const N=Math.min(50, Math.floor(W/20));
+  for(let i=0;i<N;i++){
+    particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+      r:Math.random()*3+2,
+      col:COLORS[Math.floor(Math.random()*COLORS.length)],
+      phase:Math.random()*Math.PI*2,
+      glow:Math.random()
+    });
+  }
+}
+
+let t=0,scrollY=0;
+window.addEventListener('scroll',()=>scrollY=window.scrollY);
+
+function drawHero(){
+  ctx.clearRect(0,0,W,H);
+  t+=0.008;
+
+  // Draw bonds between close particles
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        const a=(1-d/120)*0.3;
+        ctx.strokeStyle=`rgba(96,165,250,${a})`;
+        ctx.lineWidth=.5;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw particles
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+    if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+    const pulse=Math.sin(t*2+p.phase)*.5+.5;
+    const r=p.r+pulse;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,r,0,Math.PI*2);
+    ctx.fillStyle=p.col;
+    ctx.globalAlpha=.6+pulse*.4;
+    ctx.fill();
+    ctx.globalAlpha=1;
+  });
+  requestAnimationFrame(drawHero);
+}
+
+// ===================== MASS SPECTRUM CANVAS =====================
+const sc=document.getElementById('spectrum-canvas');
+const sctx=sc.getContext('2d');
+let SW,SH;
+const peaks=[];
+const peakCount=60;
+
+function resizeSpectrum(){
+  SW=sc.width=sc.offsetWidth;
+  SH=sc.height=sc.offsetHeight;
+  peaks.length=0;
+  for(let i=0;i<peakCount;i++){
+    peaks.push({
+      x:(i/peakCount)*SW+SW/(peakCount*2),
+      h:Math.random()*0.7+0.05,
+      base:Math.random()*0.7+0.05,
+      phase:Math.random()*Math.PI*2,
+      speed:Math.random()*.02+.005,
+      w:Math.max(2,SW/peakCount*0.4)
+    });
+  }
+}
+
+function drawSpectrum(){
+  sctx.clearRect(0,0,SW,SH);
+  const st=Date.now()*.001;
+  peaks.forEach((p,i)=>{
+    const wave=Math.sin(st*p.speed*10+p.phase)*0.15;
+    const h=(p.base+wave)*SH*0.85;
+    const x=p.x+(Math.sin(st*.2+i))*2;
+    const g=sctx.createLinearGradient(0,SH,0,SH-h);
+    g.addColorStop(0,'rgba(37,99,235,0.9)');
+    g.addColorStop(.5,'rgba(96,165,250,0.7)');
+    g.addColorStop(1,'rgba(165,180,252,0.3)');
+    sctx.fillStyle=g;
+    sctx.fillRect(x-p.w/2,SH-h,p.w,h);
+  });
+  // Baseline
+  sctx.beginPath();
+  sctx.moveTo(0,SH-1);sctx.lineTo(SW,SH-1);
+  sctx.strokeStyle='rgba(96,165,250,0.4)';
+  sctx.lineWidth=1;sctx.stroke();
+  requestAnimationFrame(drawSpectrum);
+}
+
+// ===================== GALLERY CAROUSEL =====================
+let current=0;
+const slides=document.querySelectorAll('.gallery-slide');
+const track=document.getElementById('gallery-track');
+const dotsEl=document.getElementById('gallery-dots');
+
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n){
+  current=(n+slides.length)%slides.length;
+  track.style.transform=`translateX(-${current*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+}
+function slide(dir){goTo(current+dir);}
+setInterval(()=>slide(1),5000);
+
+// ===================== SKILL BARS (Intersection Observer) =====================
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Animate skill bars inside
+      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
+        bar.style.width=bar.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Also globally trigger all skill bars if already visible
+setTimeout(()=>{
+  document.querySelectorAll('.skill-fill').forEach(bar=>{
+    const rect=bar.getBoundingClientRect();
+    if(rect.top<window.innerHeight) bar.style.width=bar.dataset.w+'%';
+  });
+},800);
+
+// ===================== CONTACT FORM =====================
+function handleSubmit(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!name||!email||!msg){
+    alert('Please fill in all required fields.');return;
+  }
+  if(!/\S+@\S+\.\S+/.test(email)){
+    alert('Please enter a valid email address.');return;
+  }
+  const m=document.getElementById('form-msg');
+  m.style.display='block';
+  ['f-name','f-email','f-subject','f-msg'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  setTimeout(()=>m.style.display='none',5000);
+}
+
+// ===================== INIT =====================
+window.addEventListener('resize',()=>{resize();resizeSpectrum();});
+resize();
+resizeSpectrum();
+drawHero();
+drawSpectrum();
+</script>
+</body>
+</html>
